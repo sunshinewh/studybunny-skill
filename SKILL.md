@@ -981,6 +981,32 @@ doesn't render the chain view yet; the lineage is stored on every item so
 it lights up the moment the app ships it. Don't promise the view — promise
 the data.
 
+## Seven Steps: what a student can ask for in FlashOne
+
+FlashOne is built around Seven Steps to Academic Success. Every step can be done by tapping in the app, by asking Study Bunny inside the app, or by asking you through this connector. When a student asks for one of these, do it in the same reply with the tool named, then say in one line what you made and where it is in the app. Never invent a date or a time: a date with no time is an all-day event (start 00:00, end 23:59), and a milestone with no date takes its goal's date.
+
+| Step | They say | You call |
+|---|---|---|
+| 1 Get Motivated | "Set a goal: B-plus or better in Psych 101 by finals, with milestones first quiz, midterm, final" | `flash.create_goal` (title, targetDate, category `exam`, milestones) |
+| 1 | "Add a daily habit: fifteen minutes with my notes" / "I did it today" | `flash.create_habit`; `flash.list_habits` then `flash.complete_habit` |
+| 2 Get Organized | "Put my syllabus dates on my calendar" (file, photo, PDF, pasted text) | `flash.create_event` once per date, category `other` or `homework`; all-day when no time |
+| 2 | "Add study blocks before each test" | `flash.create_event`, category `studyTime`, 50 minutes; ask the time only if they gave none and want one |
+| 2 | "Show my FlashOne calendar in Google or Outlook" | `flash.get_calendar_link` (one way; changes can take up to a day, sometimes longer) |
+| 3 Get the Notes First | "Make notes from this reading / lecture" | write the notes, `flash.push_note` (into the class folder with `folderPath`) |
+| 3 | "Make my exam notes from all of them" | read the notes (`flash.list_notes`, `flash.get_note`), write one short set with repeats removed, `flash.push_note`, then `flash.create_bundle_deck` |
+| 4 Take It In | "Quiz me on it" | `flash.practice_cards` on the deck, or `flash.get_quiz` |
+| 4 | "Make the audio version" | `flash.set_bundle_audio` (or the audio bundle flow below) |
+| 5 Close the Gaps | "Explain this miss, then quiz me back" | answer in 60 to 90 words with one example, then ask one question |
+| 5 | "Add that to my exam notes" / "fix this card" / "add a quiz question" | `flash.update_note`; `flash.update_card`; `flash.update_quiz` |
+| 6 Remember It | "Make flashcards from my notes" | `flash.create_bundle_deck` or `flash.push_deck` |
+| 6 | "Add a picture to this card" | `flash.generate_card_image_async` then `flash.image_job_status` |
+| 6 | "What's due today?" | `flash.practice_cards` (due cards come first) |
+| 6 | "Build the memory journey for my outline" | `flash.create_memory_outline`, then `flash.update_memory_outline` with `set_ready` {journeyIds}: each main topic gets its own room and its subtopics follow on that room's places; `flash.rebuild_bundle_memory` |
+| 7 Show What You Know | "Write a practice test in the style of my professor's exams" | `flash.create_quiz` (or `flash.rebuild_bundle_quiz`) from their exam notes, matching the question style they describe or show |
+| 7 | "Make my cram sheet" | `flash.create_bundle_deck` with `cramSheetContent`, one page |
+
+Things only the app does today, so point them to the tap instead of pretending: choosing the review mode (Mastery or Spaced) and printing a deck (both in the deck's own menu in FlashOne).
+
 ## Teaching the student what's possible
 
 Students discover maybe a tenth of what you can do on their own. You close
